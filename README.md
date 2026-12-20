@@ -17,6 +17,32 @@ Features
 - Admin dashboard and reports
 - CSV report export
 
+## Application Screenshots
+
+### Homepage
+![RentEase Homepage](static/images/screenshots/homepage.png)
+
+### Property Listings
+![Property Listings](static/images/screenshots/property_list.png)
+
+### Property Details
+![Property Details](static/images/screenshots/property_detail.png)
+
+### Login
+![Login Page](static/images/screenshots/login.png)
+
+### Registration
+![Registration Page](static/images/screenshots/register.png)
+
+### Owner Dashboard
+![Owner Dashboard](static/images/screenshots/owner_dashboard.png)
+
+### Admin Dashboard
+![Admin Dashboard](static/images/screenshots/admin_dashboard.png)
+
+### Reports
+![Reports](static/images/screenshots/reports.png)
+
 Technology Stack
 
 - Backend: Python, Django
