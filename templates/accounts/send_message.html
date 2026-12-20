@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Send Message — RentEase{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="card p-4">
+      <h4 class="mb-3"><i class="bi bi-send-fill text-primary"></i> Send Message
+        {% if receiver %}to {{ receiver.username }}{% endif %}
+      </h4>
+      <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+          <div class="mb-3">
+            <label class="form-label fw-semibold">{{ field.label }}</label>
+            {{ field }}
+            {% for err in field.errors %}<div class="text-danger small">{{ err }}</div>{% endfor %}
+          </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary">Send</button>
+        <a href="{% url 'inbox' %}" class="btn btn-secondary ms-2">Cancel</a>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'reports/base_report.html' %}
+{% block report_title %}System Activity Report{% endblock %}
+{% block report_content %}
+<div class="row g-4 mb-4">
+  <div class="col-md-2"><div class="card p-3 text-center bg-primary text-white"><div class="fs-2 fw-bold">{{ total_users }}</div><div>Users</div></div></div>
+  <div class="col-md-2"><div class="card p-3 text-center bg-success text-white"><div class="fs-2 fw-bold">{{ total_properties }}</div><div>Properties</div></div></div>
+  <div class="col-md-2"><div class="card p-3 text-center bg-info text-white"><div class="fs-2 fw-bold">{{ available_properties }}</div><div>Available</div></div></div>
+  <div class="col-md-2"><div class="card p-3 text-center bg-warning" style="color:#000"><div class="fs-2 fw-bold">{{ total_bookings }}</div><div>Bookings</div></div></div>
+  <div class="col-md-2"><div class="card p-3 text-center bg-secondary text-white"><div class="fs-2 fw-bold">{{ confirmed_bookings }}</div><div>Confirmed</div></div></div>
+  <div class="col-md-2"><div class="card p-3 text-center bg-danger text-white"><div class="fs-2 fw-bold">{{ total_feedback }}</div><div>Reviews</div></div></div>
+</div>
+<h6>Users by Role</h6>
+<table class="table table-sm w-auto">
+  <thead class="table-dark"><tr><th>Role</th><th>Count</th></tr></thead>
+  <tbody>
+    {% for r in users_by_role %}
+    <tr><td>{{ r.role }}</td><td>{{ r.count }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

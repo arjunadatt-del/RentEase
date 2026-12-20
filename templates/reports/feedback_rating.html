@@ -1,0 +1,22 @@
+{% extends 'reports/base_report.html' %}
+{% block report_title %}Feedback &amp; Rating Report{% endblock %}
+{% block report_content %}
+<table class="table table-striped align-middle">
+  <thead class="table-dark">
+    <tr><th>ID</th><th>User</th><th>Property</th><th>Rating</th><th>Comment</th><th>Date</th></tr>
+  </thead>
+  <tbody>
+    {% for f in feedbacks %}
+    <tr>
+      <td>{{ f.pk }}</td>
+      <td>{{ f.user.username }}</td>
+      <td>{{ f.property.title }}</td>
+      <td>{% for i in "12345" %}<i class="bi bi-star{% if forloop.counter <= f.rating %}-fill{% endif %} star"></i>{% endfor %}</td>
+      <td>{{ f.comment|truncatechars:60|default:"—" }}</td>
+      <td>{{ f.created_at|date:"d M Y" }}</td>
+    </tr>
+    {% empty %}<tr><td colspan="6" class="text-center text-muted">No data.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

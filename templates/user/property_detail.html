@@ -1,0 +1,356 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ prop.title }} — RentEase{% endblock %}
+
+{% block extra_css %}
+<style>
+.property-detail {
+    margin-bottom: 35px;
+}
+
+.detail-image {
+    width: 100%;
+    height: 440px;
+    object-fit: cover;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+.detail-image-placeholder {
+    height: 440px;
+    background: #eff6ff;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+}
+
+.detail-info {
+    background: white;
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    height: 100%;
+}
+
+.detail-info h2 {
+    color: var(--secondary);
+    font-weight: 800;
+}
+
+.detail-location {
+    color: var(--muted);
+    margin: 12px 0 20px;
+}
+
+.detail-rent {
+    color: var(--primary);
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.detail-rent small {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.detail-specs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 24px 0;
+}
+
+.spec-item {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+}
+
+.spec-item span {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.spec-item strong {
+    color: var(--secondary);
+    font-size: 15px;
+}
+
+.detail-section {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 25px;
+    margin-top: 28px;
+    box-shadow: var(--shadow);
+}
+
+.detail-section h4 {
+    color: var(--secondary);
+    font-weight: 750;
+    margin-bottom: 18px;
+}
+
+.amenity-badge {
+    display: inline-block;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin: 4px;
+    font-size: 13px;
+}
+
+.review-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 14px;
+}
+
+.review-card:last-child {
+    margin-bottom: 0;
+}
+
+.contact-buttons .btn {
+    padding: 11px;
+    border-radius: 9px;
+}
+
+@media(max-width: 768px) {
+    .detail-image,
+    .detail-image-placeholder {
+        height: 280px;
+    }
+
+    .detail-info {
+        padding: 20px;
+    }
+
+    .detail-section {
+        padding: 20px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="property-detail">
+
+    <div class="row g-4">
+
+        <!-- Property Image -->
+        <div class="col-lg-7">
+
+            {% if prop.image %}
+                <img src="{{ prop.image.url }}"
+                     alt="{{ prop.title }}"
+                     class="detail-image">
+            {% else %}
+                <div class="detail-image-placeholder">
+                    <i class="bi bi-building" style="font-size: 90px;"></i>
+                </div>
+            {% endif %}
+
+        </div>
+
+        <!-- Property Information -->
+        <div class="col-lg-5">
+
+            <div class="detail-info">
+
+                <span class="badge bg-success mb-3">
+                    {{ prop.status }}
+                </span>
+
+                <h2>{{ prop.title }}</h2>
+
+                <p class="detail-location">
+                    <i class="bi bi-geo-alt-fill text-primary"></i>
+                    {{ prop.location }}
+                </p>
+
+                <div class="detail-rent">
+                    ₹{{ prop.rent }}
+                    <small>/ month</small>
+                </div>
+
+                <hr>
+
+                <!-- Property Specifications -->
+                <h6 class="fw-bold mb-2">Property Information</h6>
+
+                <div class="detail-specs">
+
+                    <div class="spec-item">
+                        <span>Property Type</span>
+                        <strong>{{ prop.get_property_type_display }}</strong>
+                    </div>
+
+                    <div class="spec-item">
+                        <span>Bedrooms</span>
+                        <strong><i class="bi bi-door-open"></i> {{ prop.bedrooms }}</strong>
+                    </div>
+
+                    <div class="spec-item">
+                        <span>Bathrooms</span>
+                        <strong><i class="bi bi-droplet"></i> {{ prop.bathrooms }}</strong>
+                    </div>
+
+                    <div class="spec-item">
+                        <span>Owner</span>
+                        <strong>{{ prop.owner.get_full_name|default:prop.owner.username }}</strong>
+                    </div>
+
+                </div>
+
+                {% if prop.broker %}
+                    <p class="small text-muted">
+                        <i class="bi bi-person-badge"></i>
+                        Broker: <strong>{{ prop.broker.username }}</strong>
+                    </p>
+                {% endif %}
+
+                <!-- Average Rating -->
+                {% if avg_rating %}
+                    <div class="mb-3">
+                        <strong>Average Rating:</strong>
+
+                        {% for i in "12345" %}
+                            <i class="bi bi-star{% if forloop.counter <= avg_rating|floatformat:"0"|add:"0" %}-fill{% endif %} star"></i>
+                        {% endfor %}
+
+                        <span class="text-muted small">
+                            ({{ avg_rating|floatformat:1 }})
+                        </span>
+                    </div>
+                {% endif %}
+
+                <!-- Booking and Contact Buttons -->
+                <div class="contact-buttons">
+
+                    {% if user.is_authenticated and user.role == 'User' and prop.status == 'Available' %}
+                        <a href="{% url 'book_property' prop.pk %}"
+                           class="btn btn-primary w-100 mt-2">
+                            <i class="bi bi-calendar-check-fill me-1"></i>
+                            Book This Property
+                        </a>
+
+                    {% elif not user.is_authenticated %}
+                        <a href="{% url 'login' %}"
+                           class="btn btn-outline-primary w-100 mt-2">
+                            <i class="bi bi-box-arrow-in-right me-1"></i>
+                            Login to Book
+                        </a>
+                    {% endif %}
+
+                    {% if user.is_authenticated %}
+
+                        <a href="{% url 'send_message_to' prop.owner.pk %}"
+                           class="btn btn-outline-secondary w-100 mt-2">
+                            <i class="bi bi-chat-dots-fill me-1"></i>
+                            Contact Owner
+                        </a>
+
+                        {% if prop.broker %}
+                            <a href="{% url 'send_message_to' prop.broker.pk %}"
+                               class="btn btn-outline-info w-100 mt-2">
+                                <i class="bi bi-person-badge-fill me-1"></i>
+                                Contact Broker
+                            </a>
+                        {% endif %}
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Amenities -->
+    {% if prop.amenity_list %}
+        <div class="detail-section">
+
+            <h4><i class="bi bi-stars text-primary me-2"></i>Amenities</h4>
+
+            {% for a in prop.amenity_list %}
+                <span class="amenity-badge">
+                    <i class="bi bi-check-circle-fill text-success me-1"></i>
+                    {{ a }}
+                </span>
+            {% endfor %}
+
+        </div>
+    {% endif %}
+
+    <!-- Property Description -->
+    {% if prop.description %}
+        <div class="detail-section">
+
+            <h4><i class="bi bi-card-text text-primary me-2"></i>About This Property</h4>
+
+            <p class="text-muted mb-0" style="line-height: 1.8;">
+                {{ prop.description }}
+            </p>
+
+        </div>
+    {% endif %}
+
+    <!-- Reviews -->
+    <div class="detail-section">
+
+        <h4><i class="bi bi-star-fill text-warning me-2"></i>Reviews & Ratings</h4>
+
+        {% for fb in feedbacks %}
+
+            <div class="review-card">
+
+                <div class="d-flex justify-content-between align-items-start gap-2">
+
+                    <strong>{{ fb.user.username }}</strong>
+
+                    <span>
+                        {% for i in "12345" %}
+                            <i class="bi bi-star{% if forloop.counter <= fb.rating %}-fill{% endif %} star"></i>
+                        {% endfor %}
+                    </span>
+
+                </div>
+
+                {% if fb.comment %}
+                    <p class="mb-2 mt-2 text-muted">{{ fb.comment }}</p>
+                {% endif %}
+
+                <small class="text-muted">
+                    <i class="bi bi-calendar3 me-1"></i>
+                    {{ fb.created_at|date:"d M Y" }}
+                </small>
+
+            </div>
+
+        {% empty %}
+
+            <div class="text-center py-4">
+                <i class="bi bi-chat-square-text text-secondary" style="font-size: 35px;"></i>
+                <p class="text-muted mt-2 mb-0">No reviews yet. Be the first to share your experience!</p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

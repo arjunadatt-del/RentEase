@@ -1,0 +1,84 @@
+/* =================================
+   RentEase - Responsive Design
+================================= */
+
+/* Tablets and smaller laptops */
+
+@media (max-width: 992px) {
+
+    .property-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .dashboard-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .dashboard-content {
+        padding: 24px;
+    }
+}
+
+/* Mobile devices */
+
+@media (max-width: 600px) {
+
+    body {
+        font-size: 14px;
+    }
+
+    .property-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .property-image {
+        height: 210px;
+    }
+
+    .dashboard-content {
+        padding: 16px;
+    }
+
+    .dashboard-sidebar {
+        padding: 18px;
+    }
+
+    .form-card {
+        width: 100%;
+        padding: 22px;
+        margin: 20px auto;
+    }
+
+    .section-title {
+        font-size: 23px;
+    }
+
+    .property-price {
+        font-size: 19px;
+    }
+
+    .navbar-brand {
+        font-size: 1.3rem;
+    }
+
+    main.container {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .section-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .dashboard-layout {
+        display: block;
+    }
+}

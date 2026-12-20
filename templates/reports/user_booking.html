@@ -1,0 +1,23 @@
+{% extends 'reports/base_report.html' %}
+{% block report_title %}User Booking Report{% endblock %}
+{% block report_content %}
+<table class="table table-striped align-middle">
+  <thead class="table-dark">
+    <tr><th>ID</th><th>User</th><th>Property</th><th>Rent/mo</th><th>Start</th><th>End</th><th>Status</th></tr>
+  </thead>
+  <tbody>
+    {% for b in bookings %}
+    <tr>
+      <td>{{ b.pk }}</td>
+      <td>{{ b.user.username }}</td>
+      <td>{{ b.property.title }}</td>
+      <td>₹{{ b.property.rent }}</td>
+      <td>{{ b.start_date }}</td>
+      <td>{{ b.end_date }}</td>
+      <td><span class="badge bg-{% if b.status == 'Confirmed' %}success{% elif b.status == 'Cancelled' %}danger{% else %}warning text-dark{% endif %}">{{ b.status }}</span></td>
+    </tr>
+    {% empty %}<tr><td colspan="7" class="text-center text-muted">No data.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

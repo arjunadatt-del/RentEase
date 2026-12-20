@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}Broker Dashboard — RentEase{% endblock %}
+{% block content %}
+<h3 class="mb-4"><i class="bi bi-person-badge-fill text-primary"></i> Broker Dashboard</h3>
+
+<div class="row g-4 mb-4">
+  <div class="col-md-4">
+    <div class="card text-white bg-primary p-3 text-center">
+      <div class="fs-1 fw-bold">{{ managed.count }}</div><div>Managed Properties</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card text-white bg-warning p-3 text-center" style="color:#000!important">
+      <div class="fs-1 fw-bold">{{ unverified.count }}</div><div>Awaiting Verification</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card text-white bg-success p-3 text-center">
+      <div class="fs-1 fw-bold">{{ commissions.count }}</div><div>Commission Records</div>
+    </div>
+  </div>
+</div>
+
+<h5 class="mt-4 mb-2">Properties Awaiting Verification</h5>
+<table class="table table-sm table-striped">
+  <thead class="table-dark"><tr><th>Title</th><th>Owner</th><th>Location</th><th>Rent</th><th>Action</th></tr></thead>
+  <tbody>
+    {% for p in unverified %}
+    <tr>
+      <td><a href="{% url 'property_detail' p.pk %}">{{ p.title }}</a></td>
+      <td>{{ p.owner.username }}</td>
+      <td>{{ p.location }}</td>
+      <td>₹{{ p.rent }}</td>
+      <td><a href="{% url 'broker_verify_property' p.pk %}" class="btn btn-success btn-sm">Verify & Assign</a></td>
+    </tr>
+    {% empty %}<tr><td colspan="5" class="text-muted text-center">None pending.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h5 class="mt-4 mb-2">My Managed Properties</h5>
+<table class="table table-sm table-striped">
+  <thead class="table-dark"><tr><th>Title</th><th>Location</th><th>Rent</th><th>Status</th></tr></thead>
+  <tbody>
+    {% for p in managed %}
+    <tr>
+      <td><a href="{% url 'property_detail' p.pk %}">{{ p.title }}</a></td>
+      <td>{{ p.location }}</td>
+      <td>₹{{ p.rent }}</td>
+      <td><span class="badge bg-secondary">{{ p.status }}</span></td>
+    </tr>
+    {% empty %}<tr><td colspan="4" class="text-muted text-center">No properties managed yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<div class="mt-3">
+  <a href="{% url 'broker_commissions' %}" class="btn btn-outline-primary">
+    <i class="bi bi-cash-coin"></i> View Commission Details
+  </a>
+</div>
+{% endblock %}

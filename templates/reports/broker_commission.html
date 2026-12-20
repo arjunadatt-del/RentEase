@@ -1,0 +1,22 @@
+{% extends 'reports/base_report.html' %}
+{% block report_title %}Broker Commission Report{% endblock %}
+{% block report_content %}
+<table class="table table-striped align-middle">
+  <thead class="table-dark">
+    <tr><th>ID</th><th>Broker</th><th>Booking #</th><th>Amount</th><th>Date</th><th>Status</th></tr>
+  </thead>
+  <tbody>
+    {% for c in comms %}
+    <tr>
+      <td>{{ c.pk }}</td>
+      <td>{{ c.broker.username }}</td>
+      <td>#{{ c.booking.pk }}</td>
+      <td>₹{{ c.commission_amount }}</td>
+      <td>{{ c.commission_date }}</td>
+      <td><span class="badge bg-{% if c.status == 'Paid' %}success{% else %}warning text-dark{% endif %}">{{ c.status }}</span></td>
+    </tr>
+    {% empty %}<tr><td colspan="6" class="text-center text-muted">No data.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

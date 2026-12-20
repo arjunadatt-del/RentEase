@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Manage Properties — RentEase{% endblock %}
+{% block content %}
+<h4 class="mb-3"><i class="bi bi-building text-primary"></i> Manage Properties</h4>
+<table class="table table-striped align-middle">
+  <thead class="table-dark">
+    <tr><th>#</th><th>Title</th><th>Owner</th><th>Broker</th><th>Location</th><th>Rent</th><th>Status</th><th>Verified</th><th>Actions</th></tr>
+  </thead>
+  <tbody>
+    {% for p in props %}
+    <tr>
+      <td>{{ p.pk }}</td>
+      <td><a href="{% url 'property_detail' p.pk %}">{{ p.title }}</a></td>
+      <td>{{ p.owner.username }}</td>
+      <td>{{ p.broker.username|default:"—" }}</td>
+      <td>{{ p.location }}</td>
+      <td>₹{{ p.rent }}</td>
+      <td><span class="badge bg-secondary">{{ p.status }}</span></td>
+      <td>
+        {% if p.is_verified %}<i class="bi bi-check-circle-fill text-success"></i>
+        {% else %}<i class="bi bi-x-circle-fill text-danger"></i>{% endif %}
+      </td>
+      <td>
+        {% if not p.is_verified %}
+          <a href="{% url 'admin_verify_property' p.pk %}" class="btn btn-success btn-sm">Verify</a>
+        {% endif %}
+        <a href="{% url 'admin_delete_property' p.pk %}" class="btn btn-danger btn-sm"
+           onclick="return confirm('Delete property?')">Delete</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,255 @@
+{% extends 'base.html' %}
+
+{% block title %}Browse Properties — RentEase{% endblock %}
+
+{% block extra_css %}
+<style>
+.property-heading {
+    margin-bottom: 28px;
+}
+
+.property-heading h2 {
+    color: var(--secondary);
+    font-weight: 800;
+}
+
+.property-heading p {
+    color: var(--muted);
+}
+
+.search-panel {
+    background: white;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 35px;
+}
+
+.search-panel label {
+    color: var(--secondary);
+}
+
+.search-panel .form-control,
+.search-panel .form-select {
+    min-height: 45px;
+    border-color: var(--border);
+    border-radius: 9px;
+}
+
+.search-panel .form-control:focus,
+.search-panel .form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, .12);
+}
+
+.property-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.property-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.property-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.property-card-image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.property-image-placeholder {
+    height: 220px;
+    background: #eff6ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+}
+
+.property-card-body {
+    padding: 20px;
+}
+
+.property-card-body h5 {
+    color: var(--secondary);
+    font-weight: 700;
+}
+
+.property-location {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 12px 0 8px;
+}
+
+.property-meta {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.property-rent {
+    color: var(--primary);
+    font-size: 23px;
+    font-weight: 800;
+    margin-top: 17px;
+}
+
+.property-rent small {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.property-card-footer {
+    padding: 0 20px 20px;
+}
+
+.property-card-footer a {
+    padding: 10px;
+    border-radius: 9px;
+}
+
+@media(max-width: 991px) {
+    .property-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 600px) {
+    .property-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .search-panel {
+        padding: 18px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="property-heading">
+    <h2><i class="bi bi-buildings text-primary"></i> Find Your Next Home</h2>
+    <p>Explore available rental properties and discover a place that feels right.</p>
+</div>
+
+<form method="get" class="search-panel">
+    <div class="row g-3 align-items-end">
+
+        <div class="col-md-4">
+            <label class="form-label small fw-semibold">Location / Property</label>
+            <input type="text" name="q" value="{{ q }}"
+                   class="form-control"
+                   placeholder="e.g. Mumbai, 2BHK...">
+        </div>
+
+        <div class="col-md-2">
+            <label class="form-label small fw-semibold">Min Rent (₹)</label>
+            <input type="number" name="min_rent"
+                   value="{{ min_rent }}" class="form-control">
+        </div>
+
+        <div class="col-md-2">
+            <label class="form-label small fw-semibold">Max Rent (₹)</label>
+            <input type="number" name="max_rent"
+                   value="{{ max_rent }}" class="form-control">
+        </div>
+
+        <div class="col-md-2">
+            <label class="form-label small fw-semibold">Property Type</label>
+            <select name="type" class="form-select">
+                <option value="">All Types</option>
+                {% for val, label in types %}
+                    <option value="{{ val }}" {% if ptype == val %}selected{% endif %}>
+                        {{ label }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">
+                <i class="bi bi-search me-1"></i> Search
+            </button>
+        </div>
+
+    </div>
+</form>
+
+<div class="property-grid">
+
+    {% for p in props %}
+
+    <div class="property-card">
+
+        {% if p.image %}
+            <img src="{{ p.image.url }}"
+                 class="property-card-image"
+                 alt="{{ p.title }}">
+        {% else %}
+            <div class="property-image-placeholder">
+                <i class="bi bi-building" style="font-size: 55px;"></i>
+            </div>
+        {% endif %}
+
+        <div class="property-card-body">
+
+            <div class="d-flex justify-content-between align-items-start gap-2">
+                <h5 class="mb-0">{{ p.title }}</h5>
+                <span class="badge bg-success">Available</span>
+            </div>
+
+            <p class="property-location">
+                <i class="bi bi-geo-alt-fill text-primary"></i>
+                {{ p.location }}
+            </p>
+
+            <p class="property-meta mb-0">
+                <i class="bi bi-house-door"></i>
+                {{ p.get_property_type_display }}
+                &nbsp;·&nbsp;
+                <i class="bi bi-door-open"></i> {{ p.bedrooms }} Beds
+                &nbsp;·&nbsp;
+                <i class="bi bi-droplet"></i> {{ p.bathrooms }} Baths
+            </p>
+
+            <div class="property-rent">
+                ₹{{ p.rent }} <small>/ month</small>
+            </div>
+
+        </div>
+
+        <div class="property-card-footer">
+            <a href="{% url 'property_detail' p.pk %}"
+               class="btn btn-outline-primary w-100">
+                View Property <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <div class="text-center py-5" style="grid-column: 1 / -1;">
+        <i class="bi bi-house-exclamation text-secondary" style="font-size: 55px;"></i>
+        <h5 class="mt-3">No properties found</h5>
+        <p class="text-muted">Try changing your search filters.</p>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

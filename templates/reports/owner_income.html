@@ -1,0 +1,23 @@
+{% extends 'reports/base_report.html' %}
+{% block report_title %}Owner Income Report{% endblock %}
+{% block report_content %}
+<table class="table table-striped align-middle">
+  <thead class="table-dark">
+    <tr><th>Owner</th><th>Property ID</th><th>Property</th><th>Monthly Rent</th><th>Start</th><th>End</th><th>Total Income</th></tr>
+  </thead>
+  <tbody>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.owner }}</td>
+      <td>{{ r.property_id }}</td>
+      <td>{{ r.property }}</td>
+      <td>₹{{ r.monthly_rent }}</td>
+      <td>{{ r.start }}</td>
+      <td>{{ r.end }}</td>
+      <td class="fw-bold text-success">₹{{ r.total }}</td>
+    </tr>
+    {% empty %}<tr><td colspan="7" class="text-center text-muted">No confirmed rentals yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

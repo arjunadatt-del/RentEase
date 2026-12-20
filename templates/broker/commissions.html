@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}My Commissions — RentEase{% endblock %}
+{% block content %}
+<h4 class="mb-3"><i class="bi bi-cash-coin text-primary"></i> Commission Records</h4>
+<table class="table table-striped align-middle">
+  <thead class="table-dark">
+    <tr><th>#</th><th>Booking</th><th>Property</th><th>Amount</th><th>Date</th><th>Status</th><th>Action</th></tr>
+  </thead>
+  <tbody>
+    {% for c in commissions %}
+    <tr>
+      <td>{{ c.pk }}</td>
+      <td>#{{ c.booking.pk }}</td>
+      <td>{{ c.booking.property.title }}</td>
+      <td>₹{{ c.commission_amount }}</td>
+      <td>{{ c.commission_date }}</td>
+      <td>
+        <span class="badge bg-{% if c.status == 'Paid' %}success{% else %}warning text-dark{% endif %}">{{ c.status }}</span>
+      </td>
+      <td>
+        {% if c.status == 'Pending' %}
+          <a href="{% url 'broker_mark_paid' c.pk %}" class="btn btn-success btn-sm">Mark Paid</a>
+        {% else %}—{% endif %}
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="7" class="text-center text-muted">No commissions yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Book {{ prop.title }} — RentEase{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card p-4">
+      <h4 class="mb-1"><i class="bi bi-calendar-check-fill text-primary"></i> Book Property</h4>
+      <p class="text-muted mb-3">{{ prop.title }} — ₹{{ prop.rent }}/mo — {{ prop.location }}</p>
+      <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="mb-3">
+          <label class="form-label fw-semibold">{{ field.label }}</label>
+          {{ field }}
+          {% for err in field.errors %}<div class="text-danger small">{{ err }}</div>{% endfor %}
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary w-100">Submit Booking Request</button>
+        <a href="{% url 'property_detail' prop.pk %}" class="btn btn-secondary w-100 mt-2">Cancel</a>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

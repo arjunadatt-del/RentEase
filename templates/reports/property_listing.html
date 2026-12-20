@@ -1,0 +1,24 @@
+{% extends 'reports/base_report.html' %}
+{% block report_title %}Property Listing Report{% endblock %}
+{% block report_content %}
+<table class="table table-striped align-middle">
+  <thead class="table-dark">
+    <tr><th>ID</th><th>Title</th><th>Owner</th><th>Location</th><th>Rent</th><th>Status</th><th>Verified</th><th>Listed</th></tr>
+  </thead>
+  <tbody>
+    {% for p in props %}
+    <tr>
+      <td>{{ p.pk }}</td>
+      <td><a href="{% url 'property_detail' p.pk %}">{{ p.title }}</a></td>
+      <td>{{ p.owner.username }}</td>
+      <td>{{ p.location }}</td>
+      <td>₹{{ p.rent }}</td>
+      <td><span class="badge bg-secondary">{{ p.status }}</span></td>
+      <td>{% if p.is_verified %}<i class="bi bi-check-circle-fill text-success"></i>{% else %}<i class="bi bi-x-circle-fill text-danger"></i>{% endif %}</td>
+      <td>{{ p.created_at|date:"d M Y" }}</td>
+    </tr>
+    {% empty %}<tr><td colspan="8" class="text-center text-muted">No data.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard — RentEase{% endblock %}
+{% block content %}
+<h3 class="mb-4"><i class="bi bi-speedometer2 text-primary"></i> Admin Dashboard</h3>
+
+<div class="row g-4 mb-4">
+  <div class="col-md-3">
+    <div class="card text-white bg-primary p-3 text-center">
+      <div class="fs-1 fw-bold">{{ total_users }}</div>
+      <div>Total Users</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-white bg-success p-3 text-center">
+      <div class="fs-1 fw-bold">{{ total_properties }}</div>
+      <div>Properties</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-white bg-warning p-3 text-center" style="color:#000!important">
+      <div class="fs-1 fw-bold">{{ pending_properties }}</div>
+      <div>Pending Verification</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-white bg-danger p-3 text-center">
+      <div class="fs-1 fw-bold">{{ total_bookings }}</div>
+      <div>Total Bookings</div>
+    </div>
+  </div>
+</div>
+
+{% if pending_brokers %}
+<div class="alert alert-warning"><i class="bi bi-person-exclamation"></i>
+  {{ pending_brokers }} broker(s) awaiting approval.
+  <a href="{% url 'admin_users' %}" class="alert-link">Review now</a>
+</div>
+{% endif %}
+
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card p-3">
+      <h6 class="mb-3">Recent Properties</h6>
+      <table class="table table-sm mb-0">
+        <thead><tr><th>Title</th><th>Owner</th><th>Status</th></tr></thead>
+        <tbody>
+          {% for p in recent_properties %}
+          <tr>
+            <td><a href="{% url 'property_detail' p.pk %}">{{ p.title }}</a></td>
+            <td>{{ p.owner.username }}</td>
+            <td><span class="badge bg-{{ p.status|lower }}">{{ p.status }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <a href="{% url 'admin_properties' %}" class="btn btn-outline-primary btn-sm mt-2">View All</a>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card p-3">
+      <h6 class="mb-3">Recent Bookings</h6>
+      <table class="table table-sm mb-0">
+        <thead><tr><th>User</th><th>Property</th><th>Status</th></tr></thead>
+        <tbody>
+          {% for b in recent_bookings %}
+          <tr>
+            <td>{{ b.user.username }}</td>
+            <td>{{ b.property.title }}</td>
+            <td><span class="badge bg-secondary">{{ b.status }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <a href="{% url 'report_user_booking' %}" class="btn btn-outline-primary btn-sm mt-2">View All</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
